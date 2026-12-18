@@ -123,7 +123,16 @@ canvas { display: block; width: 100%; height: auto; aspect-ratio: 570 / 630; }
 }
 .overlay[hidden] { display: none; }
 .overlay-content { max-width: 410px; }
-.eyebrow { color: #7de8ff; font-size: 12px; font-weight: 900; letter-spacing: 3px; }
+.eyebrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #7de8ff;
+  text-align: center;
+  letter-spacing: 3px;
+}
+.eyebrow strong { font-size: 18px; line-height: 1.25; }
+.eyebrow span { margin-top: 4px; font-size: 11px; font-weight: 900; }
 h1 {
   margin: 14px 0;
   font: 900 clamp(40px, 8vw, 68px)/.95 Impact, "Arial Black", sans-serif;
