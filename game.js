@@ -52,6 +52,8 @@
   }
 
   function drawScorpius() {
+    const driftX = Math.sin(game.time * .12) * 5;
+    const driftY = Math.cos(game.time * .09) * 3;
     const points = [
       [92, 118], [108, 92], [130, 68], [158, 52],
       [186, 66], [210, 88], [228, 118], [222, 150],
@@ -59,6 +61,7 @@
     ];
     const claws = [[92, 118, 58, 102], [92, 118, 66, 140]];
     ctx.save();
+    ctx.translate(driftX, driftY);
     ctx.strokeStyle = "rgba(154, 212, 240, .38)";
     ctx.fillStyle = "rgba(222, 244, 255, .82)";
     ctx.lineWidth = 1.2;
@@ -88,9 +91,14 @@
   }
 
   function drawMoon() {
+    const moonPhase = (1 - Math.cos(game.time * Math.PI / 18)) / 2;
+    const shadowX = 22 - moonPhase * 44;
+    const shadowY = -8 + Math.sin(game.time * Math.PI / 36) * 3;
+    const moonDriftX = Math.sin(game.time * .08) * 4;
+    const moonDriftY = Math.cos(game.time * .07) * 3;
     ctx.save();
     ctx.globalAlpha = .42;
-    ctx.translate(468, 558);
+    ctx.translate(468 + moonDriftX, 558 + moonDriftY);
     ctx.rotate(-.18);
     ctx.shadowColor = "rgba(255, 243, 173, .7)";
     ctx.shadowBlur = 18;
@@ -100,9 +108,9 @@
     ctx.fill();
 
     ctx.globalCompositeOperation = "destination-out";
-    ctx.fillStyle = "rgba(0, 0, 0, .72)";
+    ctx.fillStyle = "#000";
     ctx.beginPath();
-    ctx.arc(20, -8, 43, 0, Math.PI * 2);
+    ctx.arc(shadowX, shadowY, 43, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
 
