@@ -52,8 +52,8 @@
   }
 
   function drawScorpius() {
-    const driftX = Math.sin(game.time * .12) * 5;
-    const driftY = Math.cos(game.time * .09) * 3;
+    const driftX = Math.sin(game.time * .38) * 14 + Math.sin(game.time * .11) * 5;
+    const driftY = Math.cos(game.time * .31) * 9 + Math.sin(game.time * .09) * 3;
     const points = [
       [92, 118], [108, 92], [130, 68], [158, 52],
       [186, 66], [210, 88], [228, 118], [222, 150],
@@ -91,9 +91,11 @@
   }
 
   function drawMoon() {
-    const moonPhase = (1 - Math.cos(game.time * Math.PI / 18)) / 2;
-    const shadowX = 22 - moonPhase * 44;
-    const shadowY = -8 + Math.sin(game.time * Math.PI / 36) * 3;
+    const phaseAngle = (game.time % 20) / 20 * Math.PI * 2;
+    const moonCover = Math.abs(Math.cos(phaseAngle));
+    const shadowX = 58 * Math.sin(phaseAngle);
+    const shadowY = -5 + Math.sin(game.time * Math.PI / 40) * 2;
+    const shadowRadius = 58 - 8 * moonCover;
     const moonDriftX = Math.sin(game.time * .08) * 4;
     const moonDriftY = Math.cos(game.time * .07) * 3;
     ctx.save();
@@ -110,7 +112,7 @@
     ctx.globalCompositeOperation = "destination-out";
     ctx.fillStyle = "#000";
     ctx.beginPath();
-    ctx.arc(shadowX, shadowY, 43, 0, Math.PI * 2);
+    ctx.arc(shadowX, shadowY, shadowRadius, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
 
