@@ -80,7 +80,7 @@
     }
 
     effect(x, y, color) {
-      this.effects.push({ x, y, color, time: 1.25 });
+      this.effects.push({ x, y, color, time: 1.55 });
     }
 
     shoot() {

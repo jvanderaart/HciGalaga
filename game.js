@@ -514,16 +514,16 @@
     }
     ctx.shadowBlur = 0;
     for (const effect of game.effects) {
-      const duration = 1.25;
+      const duration = 1.55;
       const progress = 1 - effect.time / duration;
       ctx.save();
       ctx.translate(effect.x, effect.y);
-      ctx.globalAlpha = Math.max(0, effect.time / .85);
+      ctx.globalAlpha = Math.max(.18, effect.time / duration);
       ctx.shadowColor = effect.color;
-      ctx.shadowBlur = 22;
+      ctx.shadowBlur = 30;
       ctx.fillStyle = effect.color;
       ctx.beginPath();
-      ctx.arc(0, 0, 8 + progress * 64, 0, Math.PI * 2);
+      ctx.arc(0, 0, 12 + progress * 72, 0, Math.PI * 2);
       ctx.fill();
       ctx.globalAlpha = Math.max(0, effect.time / duration * .95);
       ctx.fillStyle = "#fff3ad";
@@ -531,26 +531,32 @@
       ctx.arc(-8 + progress * 10, -5 - progress * 12, 12 * (1 - progress * .7), 0, Math.PI * 2);
       ctx.fill();
       ctx.strokeStyle = "#ff9f1c";
-      ctx.lineWidth = 5 * (1 - progress);
+      ctx.lineWidth = 7 * (1 - progress);
       ctx.beginPath();
-      ctx.arc(0, 0, 12 + progress * 46, 0, Math.PI * 2);
+      ctx.arc(0, 0, 14 + progress * 58, 0, Math.PI * 2);
       ctx.stroke();
       ctx.strokeStyle = "#df5ea8";
-      ctx.lineWidth = 3 * (1 - progress);
+      ctx.lineWidth = 5 * (1 - progress);
       ctx.beginPath();
-      ctx.arc(0, 0, 18 + progress * 58, 0, Math.PI * 2);
+      ctx.arc(0, 0, 20 + progress * 76, 0, Math.PI * 2);
       ctx.stroke();
-      for (let i = 0; i < 12; i++) {
+      for (let i = 0; i < 18; i++) {
         const angle = i * Math.PI / 6 + progress * .8;
-        const distance = 14 + progress * (48 + i % 4 * 9);
+        const distance = 18 + progress * (64 + i % 5 * 11);
         const px = Math.cos(angle) * distance;
         const py = Math.sin(angle) * distance;
         ctx.fillStyle = i % 3 === 0 ? "#fff3ad" : i % 2 === 0 ? "#ff9f1c" : "#df5ea8";
         ctx.shadowColor = ctx.fillStyle;
-        ctx.shadowBlur = 10;
+        ctx.shadowBlur = 14;
         ctx.beginPath();
-        ctx.arc(px, py, Math.max(1.5, 5 * (1 - progress)), 0, Math.PI * 2);
+        ctx.arc(px, py, Math.max(2, 7 * (1 - progress)), 0, Math.PI * 2);
         ctx.fill();
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate(angle + progress * 4);
+        ctx.fillStyle = i % 3 === 0 ? "#9feaff" : i % 2 === 0 ? "#fff3ad" : "#f46cb2";
+        ctx.fillRect(-4, -2, 8, 4);
+        ctx.restore();
       }
       ctx.restore();
     }
