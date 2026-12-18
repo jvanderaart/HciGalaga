@@ -16,6 +16,132 @@
     size: i % 9 === 0 ? 2 : 1, speed: 8 + i % 3 * 10,
     color: ["#ffffff", "#68e4ff", "#ffb84d", "#df5ea8"][i % 4]
   }));
+  const shootingStars = [
+    { start: 2.5, duration: 1.35, x: 65, y: 75, dx: 330, dy: 220 },
+    { start: 8.2, duration: 1.2, x: 500, y: 35, dx: -280, dy: 205 },
+    { start: 15.6, duration: 1.45, x: 155, y: 20, dx: 270, dy: 175 },
+    { start: 22.4, duration: 1.25, x: 420, y: 120, dx: -250, dy: 180 }
+  ];
+
+  function drawMilkyWay() {
+    ctx.save();
+    ctx.translate(WIDTH * .5, HEIGHT * .52);
+    ctx.rotate(-.68);
+    ctx.translate(-WIDTH * .5, -HEIGHT * .52);
+    const cloud = ctx.createLinearGradient(0, 170, WIDTH, 470);
+    cloud.addColorStop(0, "rgba(105,79,154,0)");
+    cloud.addColorStop(.25, "rgba(105,79,154,.12)");
+    cloud.addColorStop(.48, "rgba(223,94,168,.10)");
+    cloud.addColorStop(.68, "rgba(41,170,218,.13)");
+    cloud.addColorStop(1, "rgba(105,79,154,0)");
+    ctx.strokeStyle = cloud;
+    ctx.lineCap = "round";
+    ctx.lineWidth = 78;
+    ctx.beginPath();
+    ctx.moveTo(-70, 260);
+    ctx.bezierCurveTo(130, 200, 390, 320, 640, 235);
+    ctx.stroke();
+    ctx.globalAlpha = .42;
+    ctx.lineWidth = 14;
+    ctx.strokeStyle = "rgba(205,218,255,.18)";
+    ctx.beginPath();
+    ctx.moveTo(-50, 245);
+    ctx.bezierCurveTo(150, 190, 380, 305, 620, 220);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawScorpius() {
+    const points = [
+      [92, 118], [108, 92], [130, 68], [158, 52],
+      [186, 66], [210, 88], [228, 118], [222, 150],
+      [244, 172], [268, 158], [278, 136]
+    ];
+    const claws = [[92, 118, 58, 102], [92, 118, 66, 140]];
+    ctx.save();
+    ctx.strokeStyle = "rgba(154, 212, 240, .38)";
+    ctx.fillStyle = "rgba(222, 244, 255, .82)";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(points[0][0], points[0][1]);
+    for (let i = 1; i < points.length; i++) ctx.lineTo(points[i][0], points[i][1]);
+    ctx.stroke();
+    for (const [x1, y1, x2, y2] of claws) {
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+    }
+    points.forEach(([x, y], i) => {
+      ctx.beginPath();
+      ctx.arc(x, y, i === 3 ? 5 : 2.5, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.fillStyle = "#ff6ca8";
+    ctx.shadowColor = "#ff6ca8";
+    ctx.shadowBlur = 14;
+    ctx.beginPath();
+    ctx.arc(points[3][0], points[3][1], 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.restore();
+  }
+
+  function drawMoon() {
+    ctx.save();
+    ctx.globalAlpha = .42;
+    ctx.translate(468, 558);
+    ctx.rotate(-.18);
+    ctx.shadowColor = "rgba(255, 243, 173, .7)";
+    ctx.shadowBlur = 18;
+    ctx.fillStyle = "#d7d4aa";
+    ctx.beginPath();
+    ctx.arc(0, 0, 50, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.fillStyle = "rgba(0, 0, 0, .72)";
+    ctx.beginPath();
+    ctx.arc(20, -8, 43, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    ctx.globalAlpha = .16;
+    ctx.fillStyle = "#fff3ad";
+    ctx.beginPath();
+    ctx.arc(449, 566, 7, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(431, 546, 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawShootingStars() {
+    for (const meteor of shootingStars) {
+      const cycle = (game.time + meteor.start) % 18;
+      if (cycle > meteor.duration) continue;
+      const progress = cycle / meteor.duration;
+      const x = meteor.x + meteor.dx * progress;
+      const y = meteor.y + meteor.dy * progress;
+      const tailX = x - meteor.dx * .055;
+      const tailY = y - meteor.dy * .055;
+      const gradient = ctx.createLinearGradient(tailX, tailY, x, y);
+      gradient.addColorStop(0, "rgba(255,255,255,0)");
+      gradient.addColorStop(1, "rgba(255,243,173,.95)");
+      ctx.save();
+      ctx.strokeStyle = gradient;
+      ctx.shadowColor = "#fff3ad";
+      ctx.shadowBlur = 10;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(tailX, tailY);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
 
   function readSettings() {
     try {
@@ -143,12 +269,16 @@
   function render() {
     ctx.fillStyle = "#05081c";
     ctx.fillRect(0, 0, WIDTH, HEIGHT);
+    drawMilkyWay();
     for (const star of stars) {
       ctx.fillStyle = star.color;
       ctx.globalAlpha = .5 + .35 * Math.sin(game.time * 2 + star.x);
       ctx.fillRect(star.x, (star.y + game.time * star.speed) % HEIGHT, star.size, star.size);
     }
     ctx.globalAlpha = 1;
+    drawMoon();
+    drawShootingStars();
+    drawScorpius();
     for (const enemy of game.enemies) {
       if (enemy.mode === "enter" && enemy.t < enemy.delay) continue;
       if (enemy.mode === "beam") {
