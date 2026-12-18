@@ -1,0 +1,9 @@
+{
+  "name": "hci-galaga",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Een arcade-ruimteschieter in HCI-stijl.",
+  "scripts": {
+    "test": "node --test"
+  }
+}
