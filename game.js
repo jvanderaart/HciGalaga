@@ -4,7 +4,7 @@
   const game = new Game();
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d");
-  const elements = Object.fromEntries(["score", "high", "stage", "lives", "fighterIcons", "ammoCount", "ammoBar", "shieldCount", "shieldBar", "status", "sound", "overlay", "overlayText", "start", "pause"].map(id => [id, document.getElementById(id)]));
+  const elements = Object.fromEntries(["score", "high", "stage", "fighterIcons", "ammoCount", "ammoBar", "shieldCount", "shieldBar", "status", "sound", "overlay", "overlayText", "start", "pause"].map(id => [id, document.getElementById(id)]));
   let high = 0;
   let soundEnabled = false;
   let storageAvailable = true;
@@ -313,7 +313,6 @@
     elements.score.textContent = game.score.toLocaleString("nl-NL");
     elements.high.textContent = high.toLocaleString("nl-NL");
     elements.stage.textContent = game.stage;
-    elements.lives.textContent = game.lives;
     elements.fighterIcons.replaceChildren();
     for (let i = 0; i < game.maxLives; i++) {
       const icon = document.createElement("span");
