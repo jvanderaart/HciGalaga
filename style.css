@@ -184,6 +184,28 @@ h1 {
   text-shadow: 0 0 20px #29aada;
 }
 h1 span { display: block; color: #ffb84d; text-shadow: 0 0 20px #df5ea8; }
+.title-line {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: uppercase;
+}
+.title-line span {
+  display: inline-block;
+  color: transparent;
+  background: linear-gradient(90deg, #29aada, #21b5b1, #694f9a, #df5ea8, #ff9f1c, #29aada);
+  background-size: 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: presentation-colors 2.4s linear infinite, presentation-wobble 1.2s ease-in-out infinite, presentation-glow 1.8s ease-in-out infinite;
+  animation-delay: calc(var(--letter-index) * -0.12s);
+  transform-origin: center bottom;
+  filter: drop-shadow(0 0 8px rgba(41, 170, 218, .55));
+}
+.title-line.title-galaga span { color: #ffb84d; }
 .overlay p { color: #e4e9ff; line-height: 1.5; }
 .overlay .hint { color: #aab4df; font-size: 12px; }
 button {
