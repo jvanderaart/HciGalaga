@@ -17,10 +17,10 @@
     color: ["#ffffff", "#68e4ff", "#ffb84d", "#df5ea8"][i % 4]
   }));
   const shootingStars = [
-    { start: 2.5, duration: 1.35, x: 65, y: 75, dx: 330, dy: 220 },
-    { start: 8.2, duration: 1.2, x: 500, y: 35, dx: -280, dy: 205 },
-    { start: 15.6, duration: 1.45, x: 155, y: 20, dx: 270, dy: 175 },
-    { start: 22.4, duration: 1.25, x: 420, y: 120, dx: -250, dy: 180 }
+    { start: 1.0, duration: 2.0, x: 55, y: 55, dx: 360, dy: 240 },
+    { start: 5.0, duration: 1.8, x: 510, y: 35, dx: -300, dy: 220 },
+    { start: 9.0, duration: 2.2, x: 150, y: 20, dx: 300, dy: 210 },
+    { start: 13.0, duration: 1.8, x: 430, y: 115, dx: -260, dy: 190 }
   ];
 
   function drawMilkyWay() {
@@ -130,25 +130,31 @@
 
   function drawShootingStars() {
     for (const meteor of shootingStars) {
-      const cycle = (game.time + meteor.start) % 18;
+      const cycle = (game.time + meteor.start) % 16;
       if (cycle > meteor.duration) continue;
       const progress = cycle / meteor.duration;
       const x = meteor.x + meteor.dx * progress;
       const y = meteor.y + meteor.dy * progress;
-      const tailX = x - meteor.dx * .055;
-      const tailY = y - meteor.dy * .055;
+      const tailX = x - meteor.dx * .14;
+      const tailY = y - meteor.dy * .14;
+      const fade = Math.sin(Math.PI * Math.min(progress, 1));
       const gradient = ctx.createLinearGradient(tailX, tailY, x, y);
       gradient.addColorStop(0, "rgba(255,255,255,0)");
-      gradient.addColorStop(1, "rgba(255,243,173,.95)");
+      gradient.addColorStop(.55, `rgba(104,228,255,${.55 * fade})`);
+      gradient.addColorStop(1, `rgba(255,243,173,${.95 * fade})`);
       ctx.save();
       ctx.strokeStyle = gradient;
       ctx.shadowColor = "#fff3ad";
-      ctx.shadowBlur = 10;
-      ctx.lineWidth = 2;
+      ctx.shadowBlur = 14;
+      ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.moveTo(tailX, tailY);
       ctx.lineTo(x, y);
       ctx.stroke();
+      ctx.fillStyle = `rgba(255,255,220,${fade})`;
+      ctx.beginPath();
+      ctx.arc(x, y, 3.5, 0, Math.PI * 2);
+      ctx.fill();
       ctx.restore();
     }
   }
