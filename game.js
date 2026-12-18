@@ -238,18 +238,69 @@
     ctx.save();
     ctx.translate(x, y);
     ctx.scale(scale, scale);
-    ctx.shadowColor = "#29aada";
-    ctx.shadowBlur = 9;
-    ctx.fillStyle = color;
+    ctx.scale(1.18, 1.18);
+    ctx.shadowColor = "#68e4ff";
+    ctx.shadowBlur = 12;
+
+    const hull = ctx.createLinearGradient(0, -18, 0, 13);
+    hull.addColorStop(0, "#ffffff");
+    hull.addColorStop(.18, "#b9dcf2");
+    hull.addColorStop(.48, "#65758e");
+    hull.addColorStop(.72, color);
+    hull.addColorStop(1, "#29364f");
+    ctx.fillStyle = hull;
     ctx.beginPath();
-    ctx.moveTo(0, -18); ctx.lineTo(6, -6); ctx.lineTo(15, 2); ctx.lineTo(15, 13);
-    ctx.lineTo(6, 9); ctx.lineTo(0, 13); ctx.lineTo(-6, 9); ctx.lineTo(-15, 13);
-    ctx.lineTo(-15, 2); ctx.lineTo(-6, -6); ctx.closePath(); ctx.fill();
+    ctx.moveTo(0, -21);
+    ctx.lineTo(7, -9);
+    ctx.lineTo(17, 1);
+    ctx.lineTo(20, 12);
+    ctx.lineTo(10, 14);
+    ctx.lineTo(5, 9);
+    ctx.lineTo(0, 15);
+    ctx.lineTo(-5, 9);
+    ctx.lineTo(-10, 14);
+    ctx.lineTo(-20, 12);
+    ctx.lineTo(-17, 1);
+    ctx.lineTo(-7, -9);
+    ctx.closePath();
+    ctx.fill();
+
     ctx.shadowBlur = 0;
+    ctx.strokeStyle = "rgba(191, 238, 255, .75)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, -18);
+    ctx.lineTo(0, 10);
+    ctx.moveTo(-12, 1);
+    ctx.lineTo(-5, 7);
+    ctx.moveTo(12, 1);
+    ctx.lineTo(5, 7);
+    ctx.stroke();
+
+    ctx.fillStyle = "#101432";
+    ctx.beginPath();
+    ctx.moveTo(-4, -11);
+    ctx.lineTo(0, -16);
+    ctx.lineTo(4, -11);
+    ctx.lineTo(3, -2);
+    ctx.lineTo(-3, -2);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = "#68e4ff";
+    ctx.shadowColor = "#68e4ff";
+    ctx.shadowBlur = 8;
+    ctx.fillRect(-2, -12, 4, 8);
+
     ctx.fillStyle = "#29aada";
-    ctx.fillRect(-3, -9, 6, 11);
+    ctx.shadowColor = "#29aada";
+    ctx.shadowBlur = 0;
+    ctx.shadowBlur = 8;
+    ctx.fillRect(-14, 8, 5, 3);
+    ctx.fillRect(9, 8, 5, 3);
+    ctx.shadowBlur = 0;
     ctx.fillStyle = "#ff9f1c";
-    ctx.fillRect(-11, 10, 4, 5); ctx.fillRect(7, 10, 4, 5);
+    ctx.fillRect(-12, 13, 4, 5);
+    ctx.fillRect(8, 13, 4, 5);
     ctx.restore();
   }
   function drawEnemy(enemy) {
@@ -317,8 +368,8 @@
     ctx.globalAlpha = 1;
     if (game.state !== "gameover" && (game.player.invincible <= 0 || Math.floor(game.player.invincible * 10) % 2 === 0)) {
       if (game.player.dual) {
-        ship(game.player.x - 12, game.player.y, .8);
-        ship(game.player.x + 12, game.player.y, .8);
+        ship(game.player.x - 14, game.player.y, .88);
+        ship(game.player.x + 14, game.player.y, .88);
       } else ship(game.player.x, game.player.y);
     }
     if (game.messageTime > 0 && game.state !== "ready") {
