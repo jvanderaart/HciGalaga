@@ -293,9 +293,10 @@
           this.events.push("bonus");
         }
         this.state = "transition";
-        this.transitionTime = 2.5;
+        this.transitionTime = 5.5;
+        this.transitionDuration = 5.5;
         this.message = this.challenge ? `${this.challengeHits}/${this.challengeTotal} RAAK!` : "STAGE CLEAR!";
-        this.messageTime = 2.5;
+        this.messageTime = 5.5;
         this.enemyShots = [];
       }
     }
@@ -303,6 +304,7 @@
     advance(dt) {
       if (this.state === "transition") {
         this.transitionTime -= clamp(dt, 0, 0.05);
+        this.time += clamp(dt, 0, 0.05);
         if (this.transitionTime <= 0) {
           this.stage++;
           this.prepareStage();

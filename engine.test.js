@@ -91,7 +91,7 @@ test("challenge stages finish when enemies escape and award a perfect bonus", ()
   assert.equal(game.state, "transition");
   assert.equal(game.challengeHits, 0);
   assert.equal(game.score, 0);
-  tick(game, 3);
+  tick(game, 6);
   assert.equal(game.stage, 4);
   assert.equal(game.challenge, false);
 

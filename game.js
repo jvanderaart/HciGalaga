@@ -566,7 +566,55 @@
     drawMoon();
     drawShootingStars();
     drawScorpius();
-    drawFlyby();
+    if (game.state === "transition") {
+      const duration = game.transitionDuration || 5.5;
+      const elapsed = duration - (game.transitionTime || 0);
+      const progress = Math.max(0, Math.min(1, elapsed / duration));
+      ctx.save();
+      ctx.fillStyle = `rgba(5, 8, 28, ${.18 + progress * .38})`;
+      ctx.fillRect(0, 0, WIDTH, HEIGHT);
+
+      ctx.strokeStyle = "rgba(104, 228, 255, .55)";
+      ctx.lineWidth = 2;
+      ctx.shadowColor = "#68e4ff";
+      ctx.shadowBlur = 18;
+      for (let i = 0; i < 5; i++) {
+        const radius = 35 + i * 38 + progress * 55;
+        ctx.globalAlpha = .8 - i * .12;
+        ctx.beginPath();
+        ctx.arc(WIDTH / 2, 330, radius, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+
+      const shipY = 335 - Math.sin(progress * Math.PI) * 18;
+      ship(WIDTH / 2, shipY, 1.35, "#e8faff");
+
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = "#fff";
+      ctx.shadowColor = "#68e4ff";
+      ctx.shadowBlur = 20;
+      ctx.font = "900 38px Impact, 'Arial Black', sans-serif";
+      ctx.fillText(game.message || "STAGE CLEAR!", WIDTH / 2, 210);
+      ctx.fillStyle = "#fff3ad";
+      ctx.shadowColor = "#ff9f1c";
+      ctx.font = "900 18px 'Trebuchet MS', sans-serif";
+      ctx.fillText(`STAGE ${game.stage + 1}`, WIDTH / 2, 250);
+
+      ctx.shadowBlur = 8;
+      ctx.fillStyle = "#62e9ff";
+      for (let i = 0; i < 16; i++) {
+        const angle = i / 16 * Math.PI * 2 + progress * .25;
+        const radius = 150 + Math.sin(i * 2.1) * 18;
+        const x = WIDTH / 2 + Math.cos(angle) * radius;
+        const y = 330 + Math.sin(angle) * 105;
+        ctx.beginPath();
+        ctx.arc(x, y, 3 + progress * 2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
     for (const enemy of game.enemies) {
       if (enemy.mode === "enter" && enemy.t < enemy.delay) continue;
       if (enemy.mode === "beam") {
