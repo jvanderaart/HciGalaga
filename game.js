@@ -510,10 +510,32 @@
     }
     ctx.shadowBlur = 0;
     for (const effect of game.effects) {
-      ctx.strokeStyle = effect.color;
-      ctx.globalAlpha = effect.time / .45;
-      ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.arc(effect.x, effect.y, 8 + (0.45 - effect.time) * 55, 0, Math.PI * 2); ctx.stroke();
+      const progress = 1 - effect.time / .85;
+      ctx.save();
+      ctx.translate(effect.x, effect.y);
+      ctx.globalAlpha = Math.max(0, effect.time / .85);
+      ctx.shadowColor = effect.color;
+      ctx.shadowBlur = 22;
+      ctx.fillStyle = effect.color;
+      ctx.beginPath();
+      ctx.arc(0, 0, 5 + progress * 38, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = Math.max(0, effect.time / .85 * .9);
+      ctx.fillStyle = "#fff3ad";
+      ctx.beginPath();
+      ctx.arc(-8 + progress * 10, -5 - progress * 12, 12 * (1 - progress * .7), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#ff9f1c";
+      ctx.lineWidth = 5 * (1 - progress);
+      ctx.beginPath();
+      ctx.arc(0, 0, 12 + progress * 46, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.strokeStyle = "#df5ea8";
+      ctx.lineWidth = 3 * (1 - progress);
+      ctx.beginPath();
+      ctx.arc(0, 0, 18 + progress * 58, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
     }
     ctx.globalAlpha = 1;
     if (game.state !== "gameover" && (game.player.invincible <= 0 || Math.floor(game.player.invincible * 10) % 2 === 0)) {

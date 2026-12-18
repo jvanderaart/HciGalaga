@@ -6,7 +6,7 @@ function tick(game, seconds) {
   for (let elapsed = 0; elapsed < seconds; elapsed += 0.05) game.advance(0.05);
 }
 
-test("movement is bounded and firing is limited to two volleys", () => {
+test("movement is bounded and rapid firing creates more than two active shots", () => {
   const game = new Game(() => 0);
   game.start();
   game.keys.left = true;
@@ -15,7 +15,7 @@ test("movement is bounded and firing is limited to two volleys", () => {
   game.keys.left = false;
   game.keys.fire = true;
   tick(game, 0.7);
-  assert.equal(game.shots.length, 2);
+  assert.equal(game.shots.length, 6);
   game.keys.fire = false;
   game.keys.right = true;
   tick(game, 3);

@@ -76,14 +76,14 @@
     }
 
     effect(x, y, color) {
-      this.effects.push({ x, y, color, time: 0.45 });
+      this.effects.push({ x, y, color, time: 0.85 });
     }
 
     shoot() {
-      if (this.cooldown > 0 || this.shots.length >= (this.player.dual ? 4 : 2)) return;
-      const offsets = this.player.dual ? [-12, 12] : [0];
+      if (this.cooldown > 0 || this.shots.length >= (this.player.dual ? 8 : 5)) return;
+      const offsets = this.player.dual ? [-14, -5, 5, 14] : [-4, 4];
       offsets.forEach(offset => this.shots.push({ x: this.player.x + offset, y: this.player.y - 20 }));
-      this.cooldown = 0.24;
+      this.cooldown = 0.08;
       this.events.push("shoot");
     }
 
