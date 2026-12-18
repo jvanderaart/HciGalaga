@@ -4,7 +4,7 @@
   const game = new Game();
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d");
-  const elements = Object.fromEntries(["score", "high", "stage", "lives", "status", "sound", "overlay", "overlayText", "start", "pause"].map(id => [id, document.getElementById(id)]));
+  const elements = Object.fromEntries(["score", "high", "stage", "lives", "ammoCount", "ammoBar", "shieldCount", "shieldBar", "status", "sound", "overlay", "overlayText", "start", "pause"].map(id => [id, document.getElementById(id)]));
   let high = 0;
   let soundEnabled = false;
   let storageAvailable = true;
@@ -314,6 +314,10 @@
     elements.high.textContent = high.toLocaleString("nl-NL");
     elements.stage.textContent = game.stage;
     elements.lives.textContent = game.lives;
+    elements.ammoCount.textContent = `${Math.max(0, Math.ceil(game.ammo))} / ${game.maxAmmo}`;
+    elements.ammoBar.style.width = `${Math.max(0, game.ammo / game.maxAmmo * 100)}%`;
+    elements.shieldCount.textContent = `${Math.max(0, Math.ceil(game.shield))}%`;
+    elements.shieldBar.style.width = `${Math.max(0, game.shield)}%`;
     elements.status.textContent = !storageAvailable ? "Opslaan in deze browser niet beschikbaar" :
       game.state === "paused" ? "Gepauzeerd" :
       game.state === "gameover" ? "Game over" :
@@ -510,7 +514,8 @@
     }
     ctx.shadowBlur = 0;
     for (const effect of game.effects) {
-      const progress = 1 - effect.time / .85;
+      const duration = 1.25;
+      const progress = 1 - effect.time / duration;
       ctx.save();
       ctx.translate(effect.x, effect.y);
       ctx.globalAlpha = Math.max(0, effect.time / .85);
@@ -518,9 +523,9 @@
       ctx.shadowBlur = 22;
       ctx.fillStyle = effect.color;
       ctx.beginPath();
-      ctx.arc(0, 0, 5 + progress * 38, 0, Math.PI * 2);
+      ctx.arc(0, 0, 8 + progress * 64, 0, Math.PI * 2);
       ctx.fill();
-      ctx.globalAlpha = Math.max(0, effect.time / .85 * .9);
+      ctx.globalAlpha = Math.max(0, effect.time / duration * .95);
       ctx.fillStyle = "#fff3ad";
       ctx.beginPath();
       ctx.arc(-8 + progress * 10, -5 - progress * 12, 12 * (1 - progress * .7), 0, Math.PI * 2);
@@ -535,6 +540,18 @@
       ctx.beginPath();
       ctx.arc(0, 0, 18 + progress * 58, 0, Math.PI * 2);
       ctx.stroke();
+      for (let i = 0; i < 12; i++) {
+        const angle = i * Math.PI / 6 + progress * .8;
+        const distance = 14 + progress * (48 + i % 4 * 9);
+        const px = Math.cos(angle) * distance;
+        const py = Math.sin(angle) * distance;
+        ctx.fillStyle = i % 3 === 0 ? "#fff3ad" : i % 2 === 0 ? "#ff9f1c" : "#df5ea8";
+        ctx.shadowColor = ctx.fillStyle;
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.arc(px, py, Math.max(1.5, 5 * (1 - progress)), 0, Math.PI * 2);
+        ctx.fill();
+      }
       ctx.restore();
     }
     ctx.globalAlpha = 1;

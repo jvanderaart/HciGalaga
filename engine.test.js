@@ -22,6 +22,19 @@ test("movement is bounded and rapid firing creates more than two active shots", 
   assert.equal(game.player.x, WIDTH - 20);
 });
 
+test("shield absorbs a hit and ammo and shield recharge", () => {
+  const game = new Game();
+  game.start();
+  game.loseFighter();
+  assert.equal(game.shield, 75);
+  assert.equal(game.lives, 3);
+  game.ammo = 10;
+  game.shield = 10;
+  tick(game, 1);
+  assert.ok(Math.abs(game.ammo - 24) < 0.001);
+  assert.ok(Math.abs(game.shield - 13) < 0.001);
+});
+
 test("a boss captures a fighter and can be rescued during a dive", () => {
   const game = new Game(() => 0);
   game.start();
@@ -56,6 +69,7 @@ test("shooting a captured fighter's boss in formation does not rescue it", () =>
 test("a hit removes the wing fighter before costing a life", () => {
   const game = new Game();
   game.start();
+  game.shield = 0;
   game.player.dual = true;
   game.loseFighter();
   assert.equal(game.player.dual, false);

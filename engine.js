@@ -21,6 +21,10 @@
       this.lives = 3;
       this.stage = 1;
       this.state = "ready";
+      this.ammo = 100;
+      this.maxAmmo = 100;
+      this.shield = 100;
+      this.maxShield = 100;
       this.player = { x: WIDTH / 2, y: 579, dual: false, invincible: 0 };
       this.shots = [];
       this.enemyShots = [];
@@ -76,14 +80,15 @@
     }
 
     effect(x, y, color) {
-      this.effects.push({ x, y, color, time: 0.85 });
+      this.effects.push({ x, y, color, time: 1.25 });
     }
 
     shoot() {
-      if (this.cooldown > 0 || this.shots.length >= (this.player.dual ? 8 : 5)) return;
+      if (this.cooldown > 0 || this.shots.length >= (this.player.dual ? 10 : 6) || this.ammo < 2) return;
       const offsets = this.player.dual ? [-14, -5, 5, 14] : [-4, 4];
       offsets.forEach(offset => this.shots.push({ x: this.player.x + offset, y: this.player.y - 20 }));
-      this.cooldown = 0.08;
+      this.ammo = Math.max(0, this.ammo - offsets.length);
+      this.cooldown = 0.055;
       this.events.push("shoot");
     }
 
@@ -91,6 +96,13 @@
       if (this.player.invincible > 0 || this.state !== "playing") return;
       this.effect(this.player.x, this.player.y, "#ff9f1c");
       this.events.push("hit");
+      if (this.shield >= 25) {
+        this.shield -= 25;
+        this.player.invincible = 1.25;
+        this.message = "SHIELD!";
+        this.messageTime = 1;
+        return;
+      }
       if (this.player.dual) {
         this.player.dual = false;
         this.player.invincible = 2;
@@ -159,6 +171,8 @@
       this.messageTime = Math.max(0, this.messageTime - dt);
       this.cooldown = Math.max(0, this.cooldown - dt);
       this.player.invincible = Math.max(0, this.player.invincible - dt);
+      this.ammo = Math.min(this.maxAmmo, this.ammo + 14 * dt);
+      this.shield = Math.min(this.maxShield, this.shield + 3 * dt);
       const direction = Number(this.keys.right) - Number(this.keys.left);
       this.player.x = clamp(this.player.x + direction * 290 * dt, this.player.dual ? 30 : 20, WIDTH - (this.player.dual ? 30 : 20));
       if (this.keys.fire) this.shoot();
