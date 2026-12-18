@@ -159,6 +159,98 @@
     }
   }
 
+  function drawFlyby() {
+    const cycle = (game.time % 14) / 14;
+    const x = -90 + cycle * 750;
+    const y = 72 + Math.sin(game.time * .7) * 8;
+    const fade = Math.sin(Math.PI * Math.min(1, Math.max(0, (x + 90) / 180)));
+
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.globalAlpha = .42 * fade;
+    ctx.strokeStyle = "#68e4ff";
+    ctx.shadowColor = "#29aada";
+    ctx.shadowBlur = 10;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(-28, -5);
+    ctx.bezierCurveTo(-125, -18, -210, 1, -330, -12);
+    ctx.moveTo(-25, 4);
+    ctx.bezierCurveTo(-115, 16, -205, 8, -310, 18);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(.9, .9);
+    ctx.globalAlpha = fade;
+
+    ctx.fillStyle = "#df5ea8";
+    ctx.shadowColor = "#df5ea8";
+    ctx.shadowBlur = 12;
+    ctx.beginPath();
+    ctx.moveTo(-48, -2);
+    ctx.lineTo(-62 - Math.sin(game.time * 18) * 5, 0);
+    ctx.lineTo(-48, 3);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = "#ff9f1c";
+    ctx.beginPath();
+    ctx.moveTo(-48, 2);
+    ctx.lineTo(-76 - Math.sin(game.time * 15) * 7, 3);
+    ctx.lineTo(-48, 6);
+    ctx.closePath();
+    ctx.fill();
+
+    const metal = ctx.createLinearGradient(-45, -12, 50, 12);
+    metal.addColorStop(0, "#394a66");
+    metal.addColorStop(.35, "#d7edfa");
+    metal.addColorStop(.68, "#718da7");
+    metal.addColorStop(1, "#ffffff");
+    ctx.fillStyle = metal;
+    ctx.shadowColor = "#68e4ff";
+    ctx.shadowBlur = 9;
+    ctx.strokeStyle = "rgba(104,228,255,.9)";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(48, 0);
+    ctx.lineTo(18, -7);
+    ctx.lineTo(-16, -6);
+    ctx.lineTo(-42, 0);
+    ctx.lineTo(-16, 7);
+    ctx.lineTo(18, 7);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = "#694f9a";
+    ctx.beginPath();
+    ctx.moveTo(8, -7);
+    ctx.lineTo(-10, -24);
+    ctx.lineTo(-18, -7);
+    ctx.closePath();
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(-6, 7);
+    ctx.lineTo(-20, 22);
+    ctx.lineTo(-29, 7);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = "#29aada";
+    ctx.shadowColor = "#29aada";
+    ctx.shadowBlur = 8;
+    ctx.fillRect(-4, -4, 18, 3);
+    ctx.fillStyle = "#df5ea8";
+    ctx.fillRect(-4, 3, 18, 2);
+
+    ctx.fillStyle = "#101432";
+    ctx.beginPath();
+    ctx.ellipse(25, -1, 7, 4, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
   function readSettings() {
     try {
       high = Math.max(0, Number(localStorage.getItem("hciGalagaHigh")) || 0);
@@ -378,6 +470,7 @@
     drawMoon();
     drawShootingStars();
     drawScorpius();
+    drawFlyby();
     for (const enemy of game.enemies) {
       if (enemy.mode === "enter" && enemy.t < enemy.delay) continue;
       if (enemy.mode === "beam") {
