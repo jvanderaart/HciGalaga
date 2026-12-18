@@ -195,17 +195,28 @@ h1 span { display: block; color: #ffb84d; text-shadow: 0 0 20px #df5ea8; }
 .title-line span {
   display: inline-block;
   color: transparent;
-  background: linear-gradient(90deg, #29aada, #21b5b1, #694f9a, #df5ea8, #ff9f1c, #29aada);
+  background: linear-gradient(90deg, #68e4ff, #21b5b1, #694f9a, #df5ea8, #ff9f1c, #68e4ff);
   background-size: 300% 100%;
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: presentation-colors 2.4s linear infinite, presentation-wobble 1.2s ease-in-out infinite, presentation-glow 1.8s ease-in-out infinite;
-  animation-delay: calc(var(--letter-index) * -0.12s);
+  animation: presentation-colors 5s linear infinite, title-wobble 2.8s ease-in-out infinite, title-glow 3.2s ease-in-out infinite;
+  animation-delay: calc(var(--letter-index) * -0.18s);
   transform-origin: center bottom;
-  filter: drop-shadow(0 0 8px rgba(41, 170, 218, .55));
+  filter: drop-shadow(0 0 4px rgba(104, 228, 255, .7));
 }
-.title-line.title-galaga span { color: #ffb84d; }
+.title-line.title-galaga span {
+  background-image: linear-gradient(90deg, #fff3ad, #ff9f1c, #df5ea8, #694f9a, #fff3ad);
+  filter: drop-shadow(0 0 4px rgba(255, 159, 28, .65));
+}
+@keyframes title-wobble {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-1px) rotate(.6deg); }
+}
+@keyframes title-glow {
+  0%, 100% { text-shadow: 0 0 5px rgba(104, 228, 255, .45); }
+  50% { text-shadow: 0 0 9px rgba(223, 94, 168, .65); }
+}
 .overlay p { color: #e4e9ff; line-height: 1.5; }
 .overlay .hint { color: #aab4df; font-size: 12px; }
 button {
@@ -300,4 +311,5 @@ button:disabled { opacity: .5; cursor: default; }
 @media (prefers-reduced-motion: reduce) {
   .brand-hci, .brand-galaga, .stat span, .start-button, .rail, .screen { animation: none !important; }
   .rail, .screen { box-shadow: 0 0 0 8px #15193f, 0 0 20px 6px rgba(41, 170, 218, .6); }
+  .title-line span { animation: presentation-colors 5s linear infinite, title-glow 3.2s ease-in-out infinite; }
 }
