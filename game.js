@@ -459,18 +459,96 @@
     ctx.translate(enemy.x, enemy.y);
     if (enemy.mode === "dive") ctx.rotate(Math.sin(enemy.t * 3) * .25);
     ctx.shadowColor = color;
-    ctx.shadowBlur = 9;
-    ctx.fillStyle = color;
+    ctx.shadowBlur = 12;
+
+    const shell = ctx.createLinearGradient(0, -16, 0, 14);
+    shell.addColorStop(0, "#eafaff");
+    shell.addColorStop(.16, color);
+    shell.addColorStop(.58, enemy.kind === "boss" ? "#9a5d22" : "#34416a");
+    shell.addColorStop(1, "#101432");
+    ctx.fillStyle = shell;
     ctx.beginPath();
-    ctx.moveTo(0, 12); ctx.lineTo(-8, 8); ctx.lineTo(-18, 12); ctx.lineTo(-14, -3);
-    ctx.lineTo(-7, -8); ctx.lineTo(-5, -14); ctx.lineTo(0, -10); ctx.lineTo(5, -14);
-    ctx.lineTo(7, -8); ctx.lineTo(14, -3); ctx.lineTo(18, 12); ctx.lineTo(8, 8); ctx.closePath(); ctx.fill();
+    ctx.moveTo(0, 14);
+    ctx.lineTo(-7, 10);
+    ctx.lineTo(-17, 14);
+    ctx.lineTo(-21, 4);
+    ctx.lineTo(-14, -7);
+    ctx.lineTo(-9, -10);
+    ctx.lineTo(-6, -16);
+    ctx.lineTo(0, -12);
+    ctx.lineTo(6, -16);
+    ctx.lineTo(9, -10);
+    ctx.lineTo(14, -7);
+    ctx.lineTo(21, 4);
+    ctx.lineTo(17, 14);
+    ctx.lineTo(7, 10);
+    ctx.closePath();
+    ctx.fill();
+
     ctx.shadowBlur = 0;
-    ctx.fillStyle = "#101432";
-    ctx.fillRect(-7, -4, 4, 4); ctx.fillRect(3, -4, 4, 4);
+    ctx.strokeStyle = "rgba(220, 245, 255, .72)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(-14, -5);
+    ctx.lineTo(-7, 7);
+    ctx.lineTo(0, 11);
+    ctx.lineTo(7, 7);
+    ctx.lineTo(14, -5);
+    ctx.moveTo(-8, -8);
+    ctx.lineTo(-5, 4);
+    ctx.moveTo(8, -8);
+    ctx.lineTo(5, 4);
+    ctx.stroke();
+
+    ctx.fillStyle = "#090b27";
+    ctx.beginPath();
+    ctx.ellipse(-7, -2, 5, 3.5, -.15, 0, Math.PI * 2);
+    ctx.ellipse(7, -2, 5, 3.5, .15, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#fff";
+    ctx.beginPath();
+    ctx.arc(-7, -3, 1.4, 0, Math.PI * 2);
+    ctx.arc(7, -3, 1.4, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#ff9f1c";
+    ctx.shadowColor = "#ff9f1c";
+    ctx.shadowBlur = 7;
+    ctx.fillRect(-3, 5, 6, 3);
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = "#29aada";
+    ctx.fillRect(-12, 9, 4, 4);
+    ctx.fillRect(8, 9, 4, 4);
+
+    ctx.strokeStyle = enemy.kind === "boss" ? "#fff3ad" : color;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(-15, 0);
+    ctx.lineTo(-20, -6);
+    ctx.moveTo(15, 0);
+    ctx.lineTo(20, -6);
+    ctx.stroke();
+
+    ctx.fillStyle = "rgba(255,255,255,.35)";
+    ctx.beginPath();
+    ctx.ellipse(-3, -10, 3, 2, -.5, 0, Math.PI * 2);
+    ctx.fill();
     if (enemy.kind === "boss" && enemy.hp > 1) {
       ctx.fillStyle = "#fff3ad";
-      ctx.fillRect(-4, 4, 8, 4);
+      ctx.shadowColor = "#fff3ad";
+      ctx.shadowBlur = 8;
+      ctx.fillRect(-7, 7, 14, 3);
+    } else if (enemy.kind === "pink") {
+      ctx.fillStyle = "#694f9a";
+      ctx.fillRect(-5, 7, 10, 3);
+    } else {
+      ctx.fillStyle = "#21b5b1";
+      ctx.beginPath();
+      ctx.moveTo(-5, 7);
+      ctx.lineTo(0, 11);
+      ctx.lineTo(5, 7);
+      ctx.closePath();
+      ctx.fill();
     }
     ctx.restore();
     if (enemy.carrying) ship(enemy.x, enemy.y + 27, .7, "#ffb8d5");
