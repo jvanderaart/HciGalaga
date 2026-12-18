@@ -19,6 +19,7 @@
     reset() {
       this.score = 0;
       this.lives = 3;
+      this.maxLives = 5;
       this.stage = 1;
       this.state = "ready";
       this.ammo = 100;
