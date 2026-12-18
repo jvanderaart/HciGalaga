@@ -453,6 +453,40 @@
     ctx.fillRect(8, 13, 4, 5);
     ctx.restore();
   }
+  function drawPill(pill) {
+    const colors = pill.kind === "life"
+      ? ["#df5ea8", "#ff9f1c", "F"]
+      : pill.kind === "ammo"
+      ? ["#fff3ad", "#ff9f1c", "A"]
+      : ["#68e4ff", "#694f9a", "S"];
+    const pulse = 1 + Math.sin(game.time * 6 + pill.phase) * .08;
+    ctx.save();
+    ctx.translate(pill.x, pill.y);
+    ctx.scale(pulse, pulse);
+    ctx.shadowColor = colors[0];
+    ctx.shadowBlur = 18;
+    ctx.fillStyle = colors[1];
+    ctx.beginPath();
+    ctx.roundRect(-18, -8, 36, 16, 8);
+    ctx.fill();
+    ctx.fillStyle = colors[0];
+    ctx.beginPath();
+    ctx.roundRect(-18, -8, 18, 16, [8, 0, 0, 8]);
+    ctx.fill();
+    ctx.strokeStyle = "#fff";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(-18, -8, 36, 16, 8);
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = "#090b27";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = "900 10px 'Arial Black', sans-serif";
+    ctx.fillText(colors[2], 0, 1);
+    ctx.restore();
+  }
+
   function drawEnemy(enemy) {
     const color = enemy.kind === "boss" ? "#ffb84d" : enemy.kind === "pink" ? "#f46cb2" : "#62e9ff";
     ctx.save();
@@ -626,6 +660,7 @@
       }
       drawEnemy(enemy);
     }
+    for (const pill of game.pills) drawPill(pill);
     const shotColors = ["#fff3ad", "#68e4ff", "#ff9f1c", "#df5ea8"];
     for (let i = 0; i < game.shots.length; i++) {
       const shot = game.shots[i];

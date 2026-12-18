@@ -103,6 +103,24 @@ test("challenge stages finish when enemies escape and award a perfect bonus", ()
   assert.equal(game.score, 12000);
 });
 
+test("life, ammo and shield pills are collected", () => {
+  const game = new Game(() => 0);
+  game.start();
+  game.lives = 2;
+  game.ammo = 20;
+  game.shield = 20;
+  game.pills = [
+    { x: game.player.x, y: game.player.y, kind: "life", vy: 62, phase: 0 },
+    { x: game.player.x, y: game.player.y, kind: "ammo", vy: 62, phase: 0 },
+    { x: game.player.x, y: game.player.y, kind: "shield", vy: 62, phase: 0 }
+  ];
+  game.advance(.05);
+  assert.equal(game.lives, 3);
+  assert.equal(game.ammo, 100);
+  assert.equal(game.shield, 100);
+  assert.equal(game.pills.length, 0);
+});
+
 test("pause freezes the game and clears held controls", () => {
   const game = new Game();
   game.start();

@@ -30,6 +30,7 @@
       this.shots = [];
       this.enemyShots = [];
       this.effects = [];
+      this.pills = [];
       this.events = [];
       this.keys = { left: false, right: false, fire: false };
       this.cooldown = 0;
@@ -44,6 +45,7 @@
       this.nextBeam = 9;
       this.shots = [];
       this.enemyShots = [];
+      this.pills = [];
       this.challengeHits = 0;
       this.challengeTotal = this.challenge ? 20 : 0;
       this.enemies = [];
@@ -160,6 +162,13 @@
         }
       }
       this.effect(enemy.x, enemy.y, enemy.kind === "boss" ? "#ffb64d" : "#62e9ff");
+      const spawnChance = this.stage <= 3 ? .38 : this.stage <= 6 ? .24 : .12;
+      if (this.random() < spawnChance) {
+        const needsLife = this.lives < this.maxLives;
+        const pick = this.random();
+        const kind = needsLife && pick < .28 ? "life" : pick < .64 ? "ammo" : "shield";
+        this.pills.push({ x: enemy.x, y: enemy.y, kind, vy: 62 + this.random() * 28, phase: this.random() * Math.PI * 2 });
+      }
       enemy.dead = true;
       this.events.push("explosion");
     }
@@ -283,6 +292,27 @@
           this.loseFighter();
         }
       }
+      for (const pill of this.pills) {
+        pill.y += pill.vy * dt;
+        pill.x += Math.sin(this.time * 2 + pill.phase) * 12 * dt;
+        if (hit(pill, this.player, 24, 22)) {
+          pill.dead = true;
+          if (pill.kind === "life") {
+            this.lives = Math.min(this.maxLives, this.lives + 1);
+            this.message = "EXTRA FIGHTER!";
+          } else if (pill.kind === "ammo") {
+            this.ammo = this.maxAmmo;
+            this.message = "AMMO VOL!";
+          } else {
+            this.shield = this.maxShield;
+            this.message = "SHIELD VOL!";
+          }
+          this.messageTime = 1.8;
+          this.effect(pill.x, pill.y, pill.kind === "life" ? "#df5ea8" : pill.kind === "ammo" ? "#fff3ad" : "#68e4ff");
+          this.events.push("rescue");
+        }
+      }
+      this.pills = this.pills.filter(pill => !pill.dead && pill.y < HEIGHT + 35);
       this.shots = this.shots.filter(shot => !shot.dead);
       this.enemyShots = this.enemyShots.filter(shot => !shot.dead);
       this.enemies = this.enemies.filter(enemy => !enemy.dead);
