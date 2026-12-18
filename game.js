@@ -168,16 +168,22 @@
     ctx.save();
     ctx.translate(x, y);
     ctx.globalAlpha = .42 * fade;
-    ctx.strokeStyle = "#68e4ff";
-    ctx.shadowColor = "#29aada";
-    ctx.shadowBlur = 10;
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.moveTo(-28, -5);
-    ctx.bezierCurveTo(-125, -18, -210, 1, -330, -12);
-    ctx.moveTo(-25, 4);
-    ctx.bezierCurveTo(-115, 16, -205, 8, -310, 18);
-    ctx.stroke();
+    ctx.lineCap = "round";
+    const trails = [
+      ["#68e4ff", -5, 4],
+      ["#df5ea8", 0, 7],
+      ["#ff9f1c", 5, 10]
+    ];
+    for (const [color, offset, blur] of trails) {
+      ctx.strokeStyle = color;
+      ctx.shadowColor = color;
+      ctx.shadowBlur = blur;
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(-30, offset);
+      ctx.bezierCurveTo(-130, offset - 12, -220, offset + 12, -390, offset - 4);
+      ctx.stroke();
+    }
     ctx.restore();
 
     ctx.save();
@@ -187,18 +193,20 @@
 
     ctx.fillStyle = "#df5ea8";
     ctx.shadowColor = "#df5ea8";
-    ctx.shadowBlur = 12;
+    ctx.shadowBlur = 18;
     ctx.beginPath();
-    ctx.moveTo(-48, -2);
-    ctx.lineTo(-62 - Math.sin(game.time * 18) * 5, 0);
-    ctx.lineTo(-48, 3);
+    ctx.moveTo(-48, -3);
+    ctx.lineTo(-68 - Math.sin(game.time * 18) * 8, -1);
+    ctx.lineTo(-80 - Math.sin(game.time * 15) * 5, 0);
+    ctx.lineTo(-48, 4);
     ctx.closePath();
     ctx.fill();
     ctx.fillStyle = "#ff9f1c";
     ctx.beginPath();
-    ctx.moveTo(-48, 2);
-    ctx.lineTo(-76 - Math.sin(game.time * 15) * 7, 3);
-    ctx.lineTo(-48, 6);
+    ctx.moveTo(-48, 1);
+    ctx.lineTo(-72 - Math.sin(game.time * 15) * 7, 2);
+    ctx.lineTo(-92 - Math.sin(game.time * 12) * 8, 4);
+    ctx.lineTo(-48, 7);
     ctx.closePath();
     ctx.fill();
 
@@ -482,10 +490,19 @@
       }
       drawEnemy(enemy);
     }
-    ctx.fillStyle = "#fff3ad";
-    ctx.shadowColor = "#ffb84d";
-    ctx.shadowBlur = 8;
-    for (const shot of game.shots) ctx.fillRect(shot.x - 2, shot.y - 8, 4, 13);
+    const shotColors = ["#fff3ad", "#68e4ff", "#ff9f1c", "#df5ea8"];
+    for (let i = 0; i < game.shots.length; i++) {
+      const shot = game.shots[i];
+      const color = shotColors[i % shotColors.length];
+      ctx.fillStyle = color;
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 12;
+      ctx.fillRect(shot.x - 2, shot.y - 10, 4, 15);
+      ctx.fillStyle = "#ffffff";
+      ctx.globalAlpha = .8;
+      ctx.fillRect(shot.x - 1, shot.y - 8, 2, 7);
+      ctx.globalAlpha = 1;
+    }
     ctx.fillStyle = "#ff75ac";
     ctx.shadowColor = "#ff75ac";
     for (const shot of game.enemyShots) {
