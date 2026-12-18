@@ -197,6 +197,7 @@ h1 span { display: block; color: #ffb84d; text-shadow: 0 0 20px #df5ea8; }
 }
 .title-line span {
   display: inline-block;
+  margin-inline: 1px;
   color: transparent;
   background: linear-gradient(90deg, #68e4ff, #21b5b1, #694f9a, #df5ea8, #ff9f1c, #68e4ff);
   background-size: 300% 100%;
