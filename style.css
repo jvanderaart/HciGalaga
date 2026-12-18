@@ -132,7 +132,33 @@ canvas { display: block; width: 100%; height: auto; aspect-ratio: 570 / 630; }
   letter-spacing: 3px;
 }
 .eyebrow strong { font-size: 18px; line-height: 1.25; }
-.eyebrow span { margin-top: 4px; font-size: 11px; font-weight: 900; }
+.presentation-line {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: 100%;
+  text-align: center;
+}
+.presentation-line span {
+  display: inline-block;
+  margin: 0;
+  color: transparent;
+  background: linear-gradient(90deg, #29aada, #21b5b1, #694f9a, #df5ea8, #ff9f1c, #29aada);
+  background-size: 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: presentation-colors 2.4s linear infinite;
+  animation-delay: calc(var(--letter-index) * -0.12s);
+  filter: drop-shadow(0 0 5px rgba(41, 170, 218, .45));
+}
+.presentation-line .presentation-space {
+  width: .25em;
+  background: none;
+  filter: none;
+}
+.presentation-small { margin-top: 4px; font-size: 11px; font-weight: 900; }
+@keyframes presentation-colors { to { background-position: 300% 0; } }
 h1 {
   margin: 14px 0;
   font: 900 clamp(40px, 8vw, 68px)/.95 Impact, "Arial Black", sans-serif;
