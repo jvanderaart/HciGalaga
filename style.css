@@ -148,17 +148,34 @@ canvas { display: block; width: 100%; height: auto; aspect-ratio: 570 / 630; }
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: presentation-colors 2.4s linear infinite;
+  animation: presentation-colors 2.4s linear infinite, presentation-wobble 1.2s ease-in-out infinite, presentation-glow 1.8s ease-in-out infinite;
   animation-delay: calc(var(--letter-index) * -0.12s);
-  filter: drop-shadow(0 0 5px rgba(41, 170, 218, .45));
+  transform-origin: center bottom;
 }
 .presentation-line .presentation-space {
   width: .25em;
   background: none;
   filter: none;
+  animation: none;
 }
 .presentation-small { margin-top: 4px; font-size: 11px; font-weight: 900; }
 @keyframes presentation-colors { to { background-position: 300% 0; } }
+@keyframes presentation-wobble {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  25% { transform: translateY(-2px) rotate(-2deg); }
+  50% { transform: translateY(1px) rotate(1deg); }
+  75% { transform: translateY(-1px) rotate(2deg); }
+}
+@keyframes presentation-glow {
+  0%, 100% { filter: drop-shadow(0 0 3px rgba(41, 170, 218, .35)); }
+  50% { filter: drop-shadow(0 0 7px rgba(223, 94, 168, .9)) drop-shadow(0 0 10px rgba(255, 159, 28, .55)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .presentation-line span {
+    animation: presentation-colors 2.4s linear infinite, presentation-glow 1.8s ease-in-out infinite;
+  }
+  .presentation-line .presentation-space { animation: none; }
+}
 h1 {
   margin: 14px 0;
   font: 900 clamp(40px, 8vw, 68px)/.95 Impact, "Arial Black", sans-serif;
